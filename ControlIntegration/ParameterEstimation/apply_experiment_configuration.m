@@ -45,6 +45,7 @@ fprintf('Excitation : %s\n',experiment);
 fprintf('Duration   : %.2f s\n',t(end));
 fprintf('Samples    : %d\n',numel(t));
 fprintf('Peak speed : %.3f rad/s\n',max(abs(qd)));
+evalin('base','clear pe_gui_out');
 fprintf('CONFIGURATION READY\n');
 set_param(mdl,'SimulationCommand','update');
 
