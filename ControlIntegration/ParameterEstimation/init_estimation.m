@@ -7,6 +7,15 @@
 
 motorType = 1;
 
+% Experiment selection
+% 1 = Velocity step
+% 2 = Speed staircase
+% 3 = Variable acceleration ramps
+% 4 = Frequency sweep
+% 5 = Independent validation
+
+experimentType = 1;
+
 % Preliminary external test fixture parameters
 J_load = 0.05;     % kg*m^2
 B_load = 0.02;     % Nm*s/rad
@@ -45,13 +54,16 @@ gainScale_6030 = Jeq_6030 / Jeq_8010;
 peVelKp(3) = Kp_base * gainScale_6030;
 peVelKi(3) = Ki_base * gainScale_6030;
 
-% Experiment sampling
+%% Experiment configuration
+
 Ts_exp = 0.002;
 
-% Synthetic velocity step
-t_exp = (0:Ts_exp:3)';
+[t_exp, qd_cmd] = generate_excitation( ...
+    experimentType, Ts_exp);
 
-qd_cmd = zeros(size(t_exp));
-qd_cmd(t_exp >= 0.5 & t_exp < 2) = 0.2;
+T_exp = t_exp(end);
 
-qd_cmd_ts = timeseries(qd_cmd,t_exp);
+% Discrete command playback at Ts_exp
+qd_cmd_input.time = [];
+qd_cmd_input.signals.values = qd_cmd(:);
+qd_cmd_input.signals.dimensions = 1;
