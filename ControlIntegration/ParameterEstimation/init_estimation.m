@@ -21,6 +21,10 @@ J_load = 0.05;     % kg*m^2
 B_load = 0.02;     % Nm*s/rad
 
 %% Motor initialization
+estimationDir = fileparts(mfilename('fullpath'));
+addpath(fullfile(fileparts(estimationDir), ...
+    'EstablishedAlgorithms','MotorParameters'));
+
 
 M8010_init;
 M8025_init;

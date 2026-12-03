@@ -9,9 +9,8 @@ peDir = fullfile(peCIDir,'ParameterEstimation');
 mdl = 'ParameterEstimation_Testbench';
 addpath(fullfile(peCIDir,'ServoModels'));
 
-% Locate the original motor repository if it is next to this repository.
-peMotorDir = fullfile(fileparts(fileparts(peCIDir)), ...
-    'Simulation-ControlGP-Motors','Final_Architecture','motor_models');
+% Use the packaged original motor parameter files.
+peMotorDir = fullfile(peCIDir,'EstablishedAlgorithms','MotorParameters');
 if isfolder(peMotorDir)
     addpath(peMotorDir);
 end

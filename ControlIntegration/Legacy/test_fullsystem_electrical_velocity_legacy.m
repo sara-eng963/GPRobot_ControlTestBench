@@ -1,3 +1,7 @@
+% HISTORICAL REGRESSION - VELOCITY-BASED ARCHITECTURE
+% Retained for reference only.
+% Incompatible with the current position-based execution interface.
+
 %% FULL SYSTEM — ELECTRICAL SERVO REGRESSION
 % Run init_fullsystem and init_servos in the base workspace first.
 % Save FullSystem_Electrical_Testbench before running this script.

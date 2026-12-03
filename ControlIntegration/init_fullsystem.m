@@ -39,4 +39,5 @@ disp('Initial joint angles [deg]:');
 disp(initialQ_deg);
 
 %% Electrical servo initialization
+init_position_control;
 init_servos;

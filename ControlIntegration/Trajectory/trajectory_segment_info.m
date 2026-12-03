@@ -1,14 +1,13 @@
-function [tStart,tEnd,goal,isLast] = ...
-    trajectory_segment_info(segment)
+function [tStart,tEnd,goal,isLast] = trajectory_segment_info(segment)
 
-reference = evalin('base','trajectoryReference');
+ref = evalin('base','trajectoryReference');
 
-tStart = reference.edges(segment);
-tEnd = reference.edges(segment+1);
+assert(segment >= 1 && segment < numel(ref.edges));
 
-[goal,~,~] = ...
-    pathProgressEvaluateReference(reference,tEnd);
+tStart = ref.edges(segment);
+tEnd = ref.edges(segment+1);
 
-isLast = segment == numel(reference.segment);
+[goal,~,~] = evaluate_trajectory_reference(tEnd);
 
+isLast = segment == numel(ref.edges)-1;
 end

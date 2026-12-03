@@ -8,8 +8,7 @@ exCIDir = fileparts(exTestDir);
 exDir = fullfile(exCIDir,'ParameterEstimation');
 mdl = 'ParameterEstimation_Testbench';
 addpath(exDir,fullfile(exCIDir,'ServoModels'));
-exMotorDir = fullfile(fileparts(fileparts(exCIDir)), ...
-    'Simulation-ControlGP-Motors','Final_Architecture','motor_models');
+exMotorDir = fullfile(exCIDir,'EstablishedAlgorithms','MotorParameters');
 if isfolder(exMotorDir), addpath(exMotorDir); end
 run(fullfile(exDir,'init_estimation.m'));
 load_system(fullfile(exDir,[mdl '.slx']));

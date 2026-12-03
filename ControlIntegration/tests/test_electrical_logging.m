@@ -7,8 +7,7 @@ elCIDir = fileparts(elTestDir);
 elDir = fullfile(elCIDir,'ParameterEstimation');
 mdl = 'ParameterEstimation_Testbench';
 addpath(elDir,fullfile(elCIDir,'ServoModels'));
-elMotorDir = fullfile(fileparts(fileparts(elCIDir)), ...
-    'Simulation-ControlGP-Motors','Final_Architecture','motor_models');
+elMotorDir = fullfile(elCIDir,'EstablishedAlgorithms','MotorParameters');
 if isfolder(elMotorDir), addpath(elMotorDir); end
 run(fullfile(elDir,'init_estimation.m'));
 load_system(fullfile(elDir,[mdl '.slx']));

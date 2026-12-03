@@ -1,11 +1,11 @@
-function [q, qd, qdd] = evaluate_trajectory_reference(t_ref)
-% Adapter to Roaa's existing trajectory evaluator.
+function [q,qd,qdd] = evaluate_trajectory_reference(t_ref)
+% Interface to the established sampled position trajectory.
 
-reference = evalin('base','trajectoryReference');
+ref = evalin('base','trajectoryReference');
+t = ref.t(:);
+t_ref = max(t(1),min(t_ref(:),t(end)));
 
-t_ref = max(0, min(t_ref, reference.edges(end)));
-
-[q, qd, qdd] = ...
-    pathProgressEvaluateReference(reference, t_ref);
-
+q = interp1(t,ref.q.',t_ref,'linear').';
+qd = interp1(t,ref.qd.',t_ref,'linear').';
+qdd = interp1(t,ref.qdd.',t_ref,'linear').';
 end

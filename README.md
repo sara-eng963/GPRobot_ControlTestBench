@@ -1,4 +1,73 @@
-# robot_ver2 Control Testbench
+# Robot V2 Control Testbench
+
+## Full-System Electrical Testbench
+
+Interactive six-axis robot simulation with position-based command
+generation, established trajectory algorithms and electrical actuator models.
+
+Developed and tested using MATLAB R2025b.
+
+### Getting Started
+
+From the repository root in MATLAB:
+
+```matlab
+cd ControlIntegration
+init_fullsystem
+open_system('FullSystem_Electrical_Testbench')
+```
+
+### Operating Modes
+
+| Mode | Function |
+|---|---|
+| IDLE | Hold the current joint position |
+| TEACHING | Admittance-based hand-guiding and waypoint recording |
+| PLAYBACK | Automatic approach followed by trajectory execution |
+
+### Interactive Operation
+
+1. Select TEACHING.
+2. Select the trajectory geometry and clear previous waypoints.
+3. Record the starting waypoint.
+4. Apply and release the manual wrench to teach subsequent waypoints.
+5. Select IDLE and generate the trajectory.
+6. Confirm Plan Ready, then select PLAYBACK.
+7. Monitor the execution lamp and textual status display.
+8. Return to IDLE after completion or a fault.
+
+### Architecture
+
+- Shared six-joint position command interface.
+- Independent simulated drive position controller.
+- Established ADLS, Cartesian planning and quintic approach algorithms.
+- Existing electrical ServoBank and RobotPlant models.
+- Locally packaged algorithm and motor parameter dependencies.
+
+See ControlIntegration/EstablishedAlgorithms/PROVENANCE.md.
+
+### Functional Verification
+
+After initialization:
+
+```matlab
+addpath('tests')
+test_position_planners
+```
+
+### Known Limitations
+
+- Full-circle IK convergence remains unresolved.
+- Interactive approach and playback demonstrated; final settling timeout observed.
+- Motor parameter estimation and dynamic performance validation remain pending.
+- Detailed electrical simulation can be substantially slower than real time.
+- Simulation fault handling is not a certified robot safety system.
+
+## Earlier C/SIL and Mechanical Testbench
+
+The following documentation describes the earlier testbench,
+retained separately from the new electrical integration.
+
 
 Standalone MATLAB R2024b / Simscape Multibody simulation package. It does not
 load `Final_Architecture`, `projectConfig`, or another robot's mesh directory.

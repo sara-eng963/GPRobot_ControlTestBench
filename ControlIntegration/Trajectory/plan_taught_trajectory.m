@@ -1,133 +1,81 @@
 function [ok,qStart] = plan_taught_trajectory(type,n,Q,P,R)
+% Dispatch recorded waypoints to established position planners.
 
 ok = false;
 qStart = zeros(6,1);
 
 try
-    %% Existing planner dependencies
-    root = fileparts(fileparts(mfilename('fullpath')));
-    repo = fullfile(fileparts(root),'Simulation-ControlGP');
-    tr = fullfile(repo,'Control','Trajectory');
+    robot = evalin('base','robot');
 
-    oldPath = path;
-    cleanup = onCleanup(@() path(oldPath));
+    assert(isscalar(n) && n==floor(n));
+    assert(n>=2 && n<=100);
 
-    addpath(repo,tr, ...
-        fullfile(tr,'TimeScaling'), ...
-        fullfile(tr,'Pipeline'), ...
-        fullfile(tr,'PathProgressPipeline','helpers'), ...
-        fullfile(repo,'Control','Kinematics'));
-
-    [robot,tcpFK,solveSample] = loadTrajectoryRobot();
-
-    %% Validate waypoint count
     switch type
+
         case 1
-            assert(n == 2,'Line requires 2 points.');
-            N = 1;
-        case {2,3}
-            assert(n == 3,'Circle or arc requires 3 points.');
-            N = 1;
+            assert(n==2,'Line requires two waypoints.');
+            planner = @plan_position_line;
+
+        case 2
+            assert(n==3,'Arc requires three waypoints.');
+            planner = @plan_position_arc;
+
+        case 3
+            assert(n==3,'Full circle requires three waypoints.');
+            planner = @plan_position_fullcircle;
+
         case 4
-            assert(n >= 3,'Multi-segment requires 3+ points.');
-            N = n-1;
+            assert(n>=3,'Multi-segment requires at least three waypoints.');
+            planner = @plan_position_multisegment;
+
         otherwise
-            error('Invalid path type.');
+            error('Invalid trajectory type.');
+
     end
 
-    seed = Q(:,1);
-    data = struct();
+    data = planner(robot,Q(:,1),P(:,1:n),R(:,:,1:n));
 
-    %% Generate geometry and fit trajectory
-    for k = 1:N
+    %% Common position reference format
 
-        axis = [0 0 1];
-        sweep = 0;
-        Rstart = R(:,:,k);
-        Rend = R(:,:,k+1);
+    ref.t = data.tGlobal(:);
+    ref.q = data.qPath;
+    ref.qd = data.qDot;
+    ref.qdd = data.qDDot;
 
-        switch type
-            case {1,4}
-                assert(norm(P(:,k+1)-P(:,k)) > 0.0005, ...
-                    'Waypoints too close.');
+    %% Validate planner output
 
-                raw = generateLineWaypoints( ...
-                    P(:,k),P(:,k+1),100);
+    N = numel(ref.t);
 
-            case 2
-                [raw,arc] = generateCircleWaypoints( ...
-                    P(:,1),P(:,2),P(:,3),200);
+    assert(N>=2);
+    assert(isequal(size(ref.q),[6 N]));
+    assert(isequal(size(ref.qd),[6 N]));
+    assert(isequal(size(ref.qdd),[6 N]));
+    assert(all(isfinite(ref.t)));
+    assert(all(diff(ref.t)>0));
+    assert(all(isfinite(ref.q(:))));
+    assert(all(isfinite(ref.qd(:))));
+    assert(all(isfinite(ref.qdd(:))));
+    assert(all(data.ikConverged));
 
-                axis = arc.axis(:).';
-                sweep = arc.thetaTotal;
-                Rend = R(:,:,3);
+    %% Preserve original segment boundaries
 
-            case 3
-                [raw,arc] = generateFullCircleWaypoints( ...
-                    P(:,1),P(:,2),P(:,3),1,400);
+    boundaries = find(diff(data.segmentIndexPath)~=0);
+    boundaries = boundaries(:);
 
-                Rend = Rstart;
-        end
+    ref.edges = [ref.t(1);ref.t(boundaries);ref.t(end)].';
 
-        [geometry,sOriginal,arcLength] = ...
-            arcLengthParameterize(raw,0.005);
+    qStart = ref.q(:,1);
 
-        L = sOriginal(end);
+    %% Publish only after successful planning
 
-        segment = struct( ...
-            'rawGeometry',raw, ...
-            'arcGeometry',geometry, ...
-            'arcLength',arcLength, ...
-            'length',L, ...
-            'startRotation',Rstart, ...
-            'endRotation',Rend, ...
-            'axis',axis, ...
-            'orientationSweep',sweep);
-
-        timingLength = L;
-
-        if type == 2 || type == 3
-            segment.exactCircle = arc;
-            segment.exactLength = ...
-                arc.radius*abs(arc.thetaTotal);
-
-            timingLength = segment.exactLength;
-        end
-
-        [t,s,sd,sdd,sddd,profile] = ...
-            sCurveTimeScaling( ...
-                0.10/timingLength, ...
-                0.25/timingLength, ...
-                1.00/timingLength,0.05);
-
-        segment.timing = [t(:).';s(:).';sd(:).'; ...
-                          sdd(:).';sddd(:).'];
-
-        segment.profile = profile;
-
-        fit = pathProgressFitSegment( ...
-            segment,tcpFK,solveSample, ...
-            robot.params.joints.positionLimits, ...
-            seed,true);
-
-        data.segments(k) = segment;
-        data.fit(k) = fit;
-
-        seed = fit.qNodes(:,end);
-    end
-
-    %% Publish trajectory for execution
-    reference = pathProgressPrepareReference(data);
-
-    [qStart,~,~] = ...
-        pathProgressEvaluateReference(reference,0);
-
-    assignin('base','trajectoryReference',reference);
+    assignin('base','trajectoryData',data);
+    assignin('base','trajectoryReference',ref);
+    assignin('base','trajectoryDuration',ref.t(end));
 
     ok = true;
 
-    fprintf('PLAN READY: %d segments, %.3f seconds.\n', ...
-        N,reference.edges(end));
+    fprintf('POSITION PLAN READY: %d samples, %.3f s\n', ...
+        N,ref.t(end));
 
 catch ME
     fprintf(2,'PLANNING FAILED: %s\n',ME.message);

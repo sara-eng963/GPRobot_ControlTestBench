@@ -1,12 +1,12 @@
 %% SERVO MOTOR INITIALIZATION
 
 servoIntegrationDir = fileparts(mfilename('fullpath'));
-servoRootDir = fileparts(servoIntegrationDir);
 
-%% External motor repository
-motorDir = fullfile(fileparts(servoRootDir), ...
-    'Simulation-ControlGP-Motors', ...
-    'Final_Architecture', 'motor_models');
+
+%% Local established motor parameters
+
+motorDir = fullfile(servoIntegrationDir, ...
+    'EstablishedAlgorithms', 'MotorParameters');
 
 assert(isfolder(motorDir), ...
     'Motor model repository not found.');
