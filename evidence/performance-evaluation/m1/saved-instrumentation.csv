@@ -1,0 +1,39 @@
+model_file,saved_signal_logging,relative_block_path,sid,output_port,saved_signal_name,custom_logging_name,decimation,max_points
+ControlIntegration/FullSystem_Electrical_Testbench.slx,off,Subsystem Reference,1,3,live_execution_status,,1.0,1024.0
+ControlIntegration/FullSystem_Electrical_Testbench.slx,off,SensorMode,37,1,,teach_wrench,1.0,0.0
+ControlIntegration/FullSystem_Electrical_Testbench.slx,off,TrajectoryInterface/WaypointRecorder,113,1,waypoint_count,,1.0,1024.0
+ControlIntegration/FullSystem_Electrical_Testbench.slx,off,TrajectoryInterface/WaypointRecorder,113,2,taught_Q,,1.0,1024.0
+ControlIntegration/FullSystem_Electrical_Testbench.slx,off,TrajectoryInterface/WaypointRecorder,113,3,taught_P,,1.0,1024.0
+ControlIntegration/FullSystem_Electrical_Testbench.slx,off,TrajectoryInterface/WaypointRecorder,113,4,taught_R,,1.0,1024.0
+ControlIntegration/FullSystem_Electrical_Testbench.slx,off,TrajectoryInterface/Trajectory Planner,133,1,live_plan_ready,,1.0,1024.0
+ControlIntegration/FullSystem_Electrical_Testbench.slx,off,ApproachController,88,2,live_approach_ready,,1.0,1024.0
+ControlIntegration/FullSystem_Electrical_Testbench.slx,off,PlaybackClock,86,1,live_playback_time,,1.0,1024.0
+ControlIntegration/FullSystem_Electrical_Testbench.slx,off,CommandSelector,69,1,,teach_q_cmd,1.0,0.0
+ControlIntegration/FullSystem_Electrical_Testbench.slx,off,From14,181,1,,teach_q_actual,1.0,0.0
+ControlIntegration/FullSystem_Electrical_Testbench.slx,off,Subsystem Reference3,33,2,,teach_qd_actual,1.0,0.0
+ControlIntegration/FullSystem_Electrical_Testbench.slx,off,Subsystem Reference6,180,1,,teach_qd_internal,1.0,0.0
+ControlIntegration/FullSystem_Electrical_Testbench.slx,off,Subsystem Reference1,2,1,,teach_qd_admittance,1.0,0.0
+ControlIntegration/Models/RobotPlant.slx,on,NO_SAVED_INSTRUMENTATION_RECORD,,,,,,
+ControlIntegration/Models/TrajectoryExecution.slx,on,SettlingMonitor,12,1,,,1.0,0.0
+ControlIntegration/Models/TrajectoryExecution.slx,on,SettlingMonitor,12,3,,,1.0,0.0
+ControlIntegration/Models/TrajectoryExecution.slx,on,TrajectoryReference,14,1,,,1.0,0.0
+ControlIntegration/Models/TrajectoryExecution.slx,on,TrajectoryReference,14,2,,,1.0,0.0
+ControlIntegration/Models/TrajectoryExecution.slx,on,TrajectoryReference,14,3,,,1.0,0.0
+ControlIntegration/Models/PositionController.slx,on,NO_SAVED_INSTRUMENTATION_RECORD,,,,,,
+ControlIntegration/Testbenches/Trajectory_Testbench.slx,on,Zero-Order Hold,13,1,q,,1.0,1024.0
+ControlIntegration/Testbenches/Trajectory_Testbench.slx,on,Zero-Order Hold1,14,1,qd,,1.0,1024.0
+ControlIntegration/Testbenches/Trajectory_Testbench.slx,on,Subsystem Reference1,12,1,tau,,1.0,1024.0
+ControlIntegration/Testbenches/Trajectory_Testbench.slx,on,Subsystem Reference,11,4,tcp_position_m,,1.0,1024.0
+ControlIntegration/Testbenches/Trajectory_Testbench.slx,on,Subsystem Reference,11,5,tcp_rotation,,1.0,1024.0
+ControlIntegration/ServoModels/M8010_Actuator.slx,on,Motor,41,1,,motor_speed,1.0,0.0
+ControlIntegration/ServoModels/M8010_Actuator.slx,on,Motor,41,2,,motor_current,1.0,0.0
+ControlIntegration/ServoModels/M8010_Actuator.slx,on,Driver,5,1,,motor_voltage_cmd,1.0,0.0
+ControlIntegration/ServoModels/M8010_Actuator.slx,on,Driver,5,2,,motor_torque_ref,1.0,0.0
+ControlIntegration/ServoModels/M8025_Actuator.slx,on,Motor,41,1,,motor_speed,1.0,0.0
+ControlIntegration/ServoModels/M8025_Actuator.slx,on,Motor,41,2,,motor_current,1.0,0.0
+ControlIntegration/ServoModels/M8025_Actuator.slx,on,Driver,5,1,,motor_voltage_cmd,1.0,0.0
+ControlIntegration/ServoModels/M8025_Actuator.slx,on,Driver,5,2,,motor_torque_ref,1.0,0.0
+ControlIntegration/ServoModels/M6030G9_Actuator.slx,on,Motor,38,1,,motor_speed,1.0,0.0
+ControlIntegration/ServoModels/M6030G9_Actuator.slx,on,Motor,38,2,,motor_current,1.0,0.0
+ControlIntegration/ServoModels/M6030G9_Actuator.slx,on,Driver,5,1,,motor_voltage_cmd,1.0,0.0
+ControlIntegration/ServoModels/M6030G9_Actuator.slx,on,Driver,5,2,,motor_torque_ref,1.0,0.0
