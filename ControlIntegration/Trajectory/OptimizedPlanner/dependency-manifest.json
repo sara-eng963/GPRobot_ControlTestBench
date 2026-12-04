@@ -1,6 +1,6 @@
 {
   "sourceRepository": "https://github.com/Moallam456/Simulation-ControlGP",
-  "sourceRevision": "2e0077249b710d521018683603b1be0587f0169f",
+  "sourceRevision": "1bfef83e0a4f98856c97af7a9b7700a4e1f5dc25",
   "targetBaseRevision": "e363a00b645a3f069280dfb2fefe9536030bc092",
   "strategy": "Read-only pinned source integration clone. Dependencies are resolved within the planner or verification call and playback uses bound active-interval handles.",
   "pathRoots": [
@@ -83,6 +83,24 @@
         "PerformanceEvaluation/candidate_validation/evaluateTaughtOrientation.m",
         "PerformanceEvaluation/candidate_validation/prepareOptimizedPlayback.m",
         "Final_Architecture/collision_analysis/analyzeCollisions.m"
+      ],
+      "assetRoots": []
+    },
+    {
+      "role": "Offline M2-M4 evaluation, campaign reporting, and known-answer tests",
+      "files": [
+        "PerformanceEvaluation/+pe/evaluateTrial.m",
+        "PerformanceEvaluation/+pe/evaluateCampaign.m",
+        "PerformanceEvaluation/+pe/pathRepeatability.m",
+        "PerformanceEvaluation/+pe/poseRepeatability.m",
+        "PerformanceEvaluation/+pe/cruiseMetrics.m",
+        "PerformanceEvaluation/+pe/settlingMetrics.m",
+        "PerformanceEvaluation/+pe/cornerMetrics.m",
+        "PerformanceEvaluation/+pe/weldingMetrics.m",
+        "PerformanceEvaluation/+pe/actuatorMetrics.m",
+        "PerformanceEvaluation/+pe/metricTable.m",
+        "PerformanceEvaluation/+pe/exportEvaluation.m",
+        "PerformanceEvaluation/run_metric_verification.m"
       ],
       "assetRoots": []
     }

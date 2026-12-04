@@ -1,0 +1,9 @@
+Check,Status
+Metric suite,PASS
+Synthetic demonstration,PASS
+Robot model,PASS
+Analytical IK,PASS
+TCP propagation,PASS
+S-curve profiles,PASS
+Position trajectory integration,PASS
+Export and baseline validation,PASS

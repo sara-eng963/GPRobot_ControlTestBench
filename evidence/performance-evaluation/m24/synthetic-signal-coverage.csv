@@ -1,0 +1,34 @@
+Name,Unit,Kind,Status,Reason,ValidSamples,ValidIntervals_s,ConflictingDuplicates,InvalidRotations,AmbiguousRotations,GapLimit_s,GapPolicy
+tcp_position_m,m,continuous,partial,"Outside valid coverage, a gap, or an invalid native sample",706,11.95,0,0,0,0.0599999999999987,three times observed median interval
+tcp_rotation,1,rotation,partial,"Outside valid coverage, a gap, or an invalid native sample",706,11.95,0,0,0,0.0599999999999987,three times observed median interval
+tcp_linear_velocity_m_s,m/s,continuous,partial,"Outside valid coverage, a gap, or an invalid native sample",706,11.95,0,0,0,0.0599999999999987,three times observed median interval
+tcp_angular_velocity_rad_s,rad/s,continuous,unavailable,"No matching Dataset element",0,0,0,0,0,NaN,
+joint_position_rad,rad,continuous,partial,"Outside valid coverage, a gap, or an invalid native sample",706,11.95,0,0,0,0.0599999999999987,three times observed median interval
+joint_velocity_rad_s,rad/s,continuous,partial,"Outside valid coverage, a gap, or an invalid native sample",705,11.95,0,0,0,0.0900000000000007,three times observed median interval
+joint_acceleration_rad_s2,rad/s^2,continuous,partial,"Outside valid coverage, a gap, or an invalid native sample",706,11.95,0,0,0,0.0599999999999987,three times observed median interval
+joint_nominal_position_rad,rad,discrete,partial,"Outside valid coverage, a gap, or an invalid native sample",706,11.95,0,0,0,0.0599999999999987,three times observed median interval
+joint_nominal_velocity_rad_s,rad/s,discrete,partial,"Outside valid coverage, a gap, or an invalid native sample",706,11.95,0,0,0,0.0599999999999987,three times observed median interval
+joint_nominal_acceleration_rad_s2,rad/s^2,discrete,partial,"Outside valid coverage, a gap, or an invalid native sample",706,11.95,0,0,0,0.0599999999999987,three times observed median interval
+joint_position_command_rad,rad,discrete,partial,"Outside valid coverage, a gap, or an invalid native sample",706,11.95,0,0,0,0.0599999999999987,three times observed median interval
+joint_velocity_unlimited_rad_s,rad/s,discrete,partial,"Outside valid coverage, a gap, or an invalid native sample",706,11.95,0,0,0,0.0599999999999987,three times observed median interval
+joint_velocity_command_rad_s,rad/s,discrete,partial,"Outside valid coverage, a gap, or an invalid native sample",706,11.95,0,0,0,0.0599999999999987,three times observed median interval
+reference_time_s,s,discrete,partial,"Outside valid coverage, a gap, or an invalid native sample",706,11.95,0,0,0,0.0599999999999987,three times observed median interval
+simulation_time_s,s,discrete,unavailable,"No matching Dataset element",0,0,0,0,0,NaN,
+playback_elapsed_s,s,discrete,unavailable,"No matching Dataset element",0,0,0,0,0,NaN,
+settling_status,code,discrete,partial,"Outside valid coverage, a gap, or an invalid native sample",706,11.95,0,0,0,0.0599999999999987,three times observed median interval
+stop_requested,1,discrete,partial,"Outside valid coverage, a gap, or an invalid native sample",706,11.95,0,0,0,0.0599999999999987,three times observed median interval
+effective_mode,code,discrete,partial,"Outside valid coverage, a gap, or an invalid native sample",706,11.95,0,0,0,0.0599999999999987,three times observed median interval
+requested_mode,code,discrete,partial,"Outside valid coverage, a gap, or an invalid native sample",706,11.95,0,0,0,0.0599999999999987,three times observed median interval
+approach_ready,1,discrete,partial,"Outside valid coverage, a gap, or an invalid native sample",706,11.95,0,0,0,0.0599999999999987,three times observed median interval
+play_allowed,1,discrete,partial,"Outside valid coverage, a gap, or an invalid native sample",706,11.95,0,0,0,0.0599999999999987,three times observed median interval
+execution_state,code,discrete,unavailable,"No matching Dataset element",0,0,0,0,0,NaN,
+execution_fault,1,discrete,unavailable,"No matching Dataset element",0,0,0,0,0,NaN,
+welding_active,1,discrete,unavailable,"No matching Dataset element",0,0,0,0,0,NaN,
+gearbox_torque_to_plant_Nm,N*m,continuous,unavailable,"No matching Dataset element",0,0,0,0,0,NaN,
+joint_actuator_torque_Nm,N*m,continuous,partial,"Outside valid coverage, a gap, or an invalid native sample",706,11.95,0,0,0,0.0599999999999987,three times observed median interval
+motor_speed_rad_s,rad/s,continuous,unavailable,"No matching Dataset element",0,0,0,0,0,NaN,
+motor_generated_torque_Nm,N*m,continuous,unavailable,"No matching Dataset element",0,0,0,0,0,NaN,
+motor_terminal_voltage_V,V,continuous,partial,"Outside valid coverage, a gap, or an invalid native sample",706,11.95,0,0,0,0.0599999999999987,three times observed median interval
+motor_terminal_current_A,A,continuous,partial,"Outside valid coverage, a gap, or an invalid native sample",705,11.95,0,0,0,0.0900000000000007,three times observed median interval
+dc_bus_voltage_V,V,continuous,unavailable,"No matching Dataset element",0,0,0,0,0,NaN,
+dc_bus_current_A,A,continuous,unavailable,"No matching Dataset element",0,0,0,0,0,NaN,

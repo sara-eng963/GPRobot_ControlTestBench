@@ -1,0 +1,32 @@
+Group,Metric,Component,Unit,Value,Status,Reason
+A,ATp,all,mm,2,available,
+A,RTp,all,mm,3.06538414090221,available,
+A,Angular AT,roll,deg,0,available,
+A,Angular AT,pitch,deg,0,available,
+A,Angular AT,yaw,deg,2,available,
+A,Angular RT (3 sample SD),roll,deg,0,available,
+A,Angular RT (3 sample SD),pitch,deg,0,available,
+A,Angular RT (3 sample SD),yaw,deg,0,available,
+A,Repeat path overall SO3 max,all,deg,2,available,
+B,APp,all,mm,50.0399840127906,available,
+B,RPp,all,mm,3.0653841409022,available,
+B,Signed AP,X,mm,-50.0000000000034,available,
+B,Signed AP,Y,mm,1.99999999999999,available,
+B,Signed AP,Z,mm,0,available,
+B,Angular AP,roll,deg,0,available,
+B,Angular AP,pitch,deg,0,available,
+B,Angular AP,yaw,deg,2,available,
+B,Angular RP (3 sample SD),roll,deg,0,available,
+B,Angular RP (3 sample SD),pitch,deg,0,available,
+B,Angular RP (3 sample SD),yaw,deg,0,available,
+B,Settled overall SO3 max,all,deg,2,available,
+C,AV,all,%,-5.00000000000002,available,
+C,RV,all,%,0,available,
+C,FV,all,mm/s,0,available,
+D,Mean stabilization,all,s,0,available,
+D,Worst overshoot,all,mm,0,available,
+E,CR,all,mm,NaN,unavailable,All repetitions need the same valid local corner test
+E,CO,all,mm,NaN,unavailable,All repetitions need the same valid local corner test
+E,Constant orientation ATp,all,mm,NaN,unavailable,Explicit constant/changing orientation repetition labels required
+E,Changing orientation ATp,all,mm,NaN,unavailable,Explicit constant/changing orientation repetition labels required
+E,Reorientation difference,all,mm,NaN,unavailable,Explicit constant/changing orientation repetition labels required
