@@ -1,0 +1,8 @@
+Body,Joint,TopologyMatches,AxisDelta,OriginTransformFrobeniusDelta,PositionLimitDelta_rad,MassDelta_kg,CoMDelta_m,InertiaMaxComponentDelta_kg_m2
+Link_1,Joint_1,1,0,0,0,0,0,0
+Link_2,Joint_2,1,0,0,0,0,0,0
+Link_3,Joint_3,1,0,0,0,0,0,0
+Link_4,Joint_4,1,0,0,0,0,0,0
+Link_5,Joint_5,1,0,0,0,0,0,0
+End_Effector,Joint_6,1,0,0,0,0,0,0
+tcp,tcp_fixed,1,NaN,0,NaN,0,0,0

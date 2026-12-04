@@ -1,0 +1,11 @@
+Check,Passed
+"Joint topology and order",1
+"Axes, signs and origins",1
+"Flange-to-TCP",1
+"Configured provisional position limits",1
+"Target initialQ and configuration agree",1
+"Source and target model FK",1
+"Target control FK",1
+"Model TCP Jacobians",1
+"Target control Jacobian with row ordering",1
+"Pinned analytical IK and branch adapter",1

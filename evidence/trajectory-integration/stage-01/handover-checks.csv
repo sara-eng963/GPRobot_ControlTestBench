@@ -1,0 +1,20 @@
+Check,Passed
+line request preserves complete recorded data,1
+arc request preserves complete recorded data,1
+circle request preserves complete recorded data,1
+multi request preserves complete recorded data,1
+Reject mismatched count,1
+Reject mismatched buffer shape,1
+Reject reflected intermediate rotation,1
+Reject initial TCP position mismatch,1
+Reject initial TCP orientation mismatch,1
+Reject recorded joints outside provisional limits,1
+Reject inconsistent periods,1
+Reference matches existing fields and exact S-curve metadata,1
+Reject changed boundary,1
+Reject nonzero velocity at stop,1
+Reject missing phase metadata,1
+Pinned exact geometry,1
+Pinned timing and continuous Cartesian reference,1
+Pinned Hermite stops and terminal hold,1
+Pinned provisional velocity screen,1

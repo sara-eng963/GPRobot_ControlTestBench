@@ -1,0 +1,78 @@
+{
+  "sourceRepository": "https://github.com/Moallam456/Simulation-ControlGP",
+  "sourceRevision": "638d55aed1c4aa402439ccb33522a2f43865ff72",
+  "targetBaseRevision": "fe4bcb73e1a412f5b231bf930b1f3449eca21557",
+  "strategy": "Read-only external checkout at the exact source revision; no vendored planner or persistent MATLAB path changes.",
+  "pathRoots": [
+    "Control/Trajectory/Pipeline",
+    "Control/Trajectory",
+    "Control/Trajectory/TimeScaling",
+    "PerformanceEvaluation",
+    "PerformanceEvaluation/candidate_validation",
+    "PerformanceEvaluation/feasibility",
+    "Final_Architecture"
+  ],
+  "groups": [
+    {
+      "role": "Robot binding, analytical IK, branch adapter and model assets",
+      "files": [
+        "Control/Trajectory/Pipeline/loadTrajectoryRobot.m",
+        "Final_Architecture/loadRobot.m",
+        "Final_Architecture/robots/robot_ver2/robotDefinition.m",
+        "Final_Architecture/robots/robot_ver2/solveInverseKinematics.m",
+        "Final_Architecture/robots/robot_ver2/dynamicsTestCases.m",
+        "Final_Architecture/robots/robot_ver2/collision/collisionGeometry.m",
+        "Final_Architecture/robots/robot_ver2/CAD/URDF_Assembly_Robot_ver2/urdf/URDF_Assembly_Robot_ver2.urdf"
+      ],
+      "assetRoots": [
+        "Final_Architecture/robots/robot_ver2/CAD/URDF_Assembly_Robot_ver2/meshes"
+      ]
+    },
+    {
+      "role": "Exact line and circle geometry, and reference-only source demonstrations",
+      "files": [
+        "Control/Trajectory/generateLineWaypoints.m",
+        "Control/Trajectory/generateCircleWaypoints.m",
+        "Control/Trajectory/generateFullCircleWaypoints.m",
+        "Control/Trajectory/arcLengthParameterize.m",
+        "PerformanceEvaluation/planPositionBaseline.m",
+        "Control/Trajectory/Pipeline/SingleSegmentTest_line.m",
+        "Control/Trajectory/Pipeline/SingleSegmentTest_arc.m",
+        "Control/Trajectory/Pipeline/SingleSegmentTest_fullcircle.m",
+        "Control/Trajectory/Pipeline/trajectoryPipelineArcLength.m"
+      ],
+      "assetRoots": []
+    },
+    {
+      "role": "S-curve timing and continuous reference evaluator",
+      "files": [
+        "Control/Trajectory/TimeScaling/sCurveTimeScaling.m",
+        "PerformanceEvaluation/candidate_validation/evaluateSCurveReference.m",
+        "PerformanceEvaluation/candidate_validation/continuousCartesianReference.m"
+      ],
+      "assetRoots": []
+    },
+    {
+      "role": "Active-interval Hermite and offline coefficient preparation",
+      "files": [
+        "PerformanceEvaluation/candidate_validation/candidateHermiteKnots.m",
+        "PerformanceEvaluation/candidate_validation/evaluateActiveHermite.m",
+        "PerformanceEvaluation/candidate_validation/candidateActiveInterval.m",
+        "PerformanceEvaluation/candidate_validation/advanceCandidateInterval.m",
+        "PerformanceEvaluation/candidate_validation/candidateActivePolynomial.m",
+        "PerformanceEvaluation/prepareHermiteJointCommands.m"
+      ],
+      "assetRoots": []
+    },
+    {
+      "role": "Numerical and provisional output-velocity validation",
+      "files": [
+        "PerformanceEvaluation/validateTaughtPath.m",
+        "PerformanceEvaluation/hermiteIntervalBounds.m",
+        "PerformanceEvaluation/feasibility/thresholdVelocityMetrics.m",
+        "Final_Architecture/motor_models/jointVelocityLimits.json"
+      ],
+      "assetRoots": []
+    }
+  ]
+}
