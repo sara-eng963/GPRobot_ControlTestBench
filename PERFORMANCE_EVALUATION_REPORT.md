@@ -2,6 +2,14 @@
 
 M2–M4 adds a reusable offline metric library, a testbench Dataset adapter, and synthetic verification and reporting. The target started at audit commit `74fe3fdcac5510a39f1086ccf8d6592274317aee` and pins source revision `1bfef83e0a4f98856c97af7a9b7700a4e1f5dc25`. The M1 [signal register](PERFORMANCE_SIGNAL_REGISTER.csv), [data contract](PERFORMANCE_DATA_CONTRACT.md) and [manual instrumentation guide](PERFORMANCE_INSTRUMENTATION_GUIDE.md) remain the acquisition references.
 
+## Electrical host instrumentation milestone
+
+Read-only inspection verified saved logging marks, source paths, output ports and unique expected Dataset names for all **24 required channels**. The optional Digital Clock channel `simulation_time_s` is intentionally omitted. Trial alignment uses native Dataset timestamps and the separate clamped `reference_time_s` signal. Runtime verification remains pending for actual Dataset membership, widths, units, timestamps, frame and sign conventions, and coverage through settling and the observation tail. Motor-specific electrical measurements remain deferred until the revised motor model provides verified measurement boundaries. [Saved verification matrix and first-trial procedure](PERFORMANCE_FIRST_TRIAL.md)
+
+The saved models preserve the legacy names. `fullSystemPerformanceMetadata` maps `teach_q_cmd`, `teach_qd_internal`, `live_execution_status`, `live_approach_ready`, and `live_playback_time` to the corresponding canonical command and state channels. Five focused MATLAB R2025b offline checks passed for synthetic Dataset capture, metadata preservation and idempotence, alias conflicts, and the explicit transform and rotation-convention requirements.
+
+Saved instrumentation decimation is 1. The host model-wide point limit is off, and several per-signal instrumentation records retain `MaxPoints=1024`. Their effect on Dataset retention remains unverified. Check the effective logging settings and the actual first and last timestamps in the pilot Dataset. The host resave regenerated Logic Analyzer trace IDs. Verify saved trace associations before reusing historical layouts or comparisons. [Logging settings by channel](PERFORMANCE_FIRST_TRIAL.md#saved-instrumentation-audit)
+
 ## Metric definitions and boundaries
 
 Calculations use SI. The reports convert position to mm, angular components to degrees, and Cartesian speed to mm/s. RMS uses trapezoidal time weighting on adjacent valid samples. A gap contributes no interval. For an error vector, the signed component mean and the RMS/peak of the norm answer different questions.
@@ -24,6 +32,7 @@ Add `ControlIntegration/PerformanceAudit` to the MATLAB path from the testbench 
 
 | Interface | Role |
 | --- | --- |
+| `fullSystemPerformanceMetadata(meta)` | Apply the five saved electrical host Dataset aliases. Use the caller's verified Cartesian frame and rotation convention. |
 | `capturePerformanceTrial(logsout,snapshot,meta[,matPath])` | Read supplied Dataset elements whose values are timeseries. Retain raw native times, shapes, values, provenance, availability and an immutable numerical reference copy. Record the observed span and names of omitted trial metadata. Never load, configure or run a model. |
 | `evaluatePerformanceTrial(record[,options,folder])` | Align an episode, apply the execution masks and analytic reference, evaluate the pinned `pe.evaluateTrial`, then optionally export CSV/MAT/figure results. |
 | `evaluatePerformanceCampaign(records,trialOptions,campaignOptions[,folder])` | Run independent repetitions with a common condition key, source/target revisions, mode and geometry. Configure commanded position, station locations/orientations and optional reorientation group labels. |
@@ -39,7 +48,8 @@ Supply an existing Dataset and capture the matching `trajectoryReference` and `t
 ```matlab
 addpath('ControlIntegration/PerformanceAudit')
 snapshot = struct('trajectoryReference', capturedRef, 'trajectoryData', capturedPlan);
-record = capturePerformanceTrial(logsout, snapshot, trialMetadata);
+meta = fullSystemPerformanceMetadata(trialMetadata);
+record = capturePerformanceTrial(logsout, snapshot, meta);
 result = evaluatePerformanceTrial(record, evaluationOptions, "outputs/my_trial");
 campaign = evaluatePerformanceCampaign(repeatedRecords, evaluationOptions, ...
     campaignOptions, "outputs/my_campaign");
@@ -73,4 +83,4 @@ All **23 shared known-answer checks** and **19 Dataset/adapter/report checks** p
 
 The 1 m synthetic line has **1.000 mm** seam RMS, **2.000°** overall orientation RMS and **−5.000%** cruise AV. Across three repeats the normal-plane positioning accuracy `ATp` is **2.000 mm**, and `RTp` is **3.065 mm**. The first trial's supplied completion event occurs **0.300 s** after the observed planned end. Its **50.010 mm** settled endpoint error comes from intentionally scaling the synthetic motion to 95% of nominal travel, independently of that event. The **90 mm** CTWD is defined by the synthetic surface and tip offset. The linear demo has no corner, real welding-active state, or validated motor ratings. Other known-answer fixtures exercise cornering, orientation changes, saturation, matching energy boundaries and missing inputs. [Single trial](evidence/performance-evaluation/m24/synthetic-trial-metrics.csv) · [Repeated campaign](evidence/performance-evaluation/m24/synthetic-campaign-metrics.csv) · [Signal coverage](evidence/performance-evaluation/m24/synthetic-signal-coverage.csv) · [Execution events](evidence/performance-evaluation/m24/synthetic-execution-events.csv)
 
-No electrical model was loaded, compiled or simulated. Byte-level checks matched **all 33 testbench and 12 shared-source SLX/MDL files** with their baselines. Physical feasibility, measured welding activation, real drive boundary calibration, repeatability under hardware conditions and model validation remain outside the synthetic results. Raw Dataset and MAT exports stay under the ignored local output folder. [Model integrity evidence](evidence/performance-evaluation/m24/model-integrity.csv)
+During M2–M4 offline verification, no electrical model was loaded, compiled or simulated. Those byte-level checks matched **all 33 testbench and 12 shared-source SLX/MDL files** with their pre-instrumentation baselines. Physical feasibility, measured welding activation, real drive boundary calibration, repeatability under hardware conditions and model validation remain outside the synthetic results. Raw Dataset and MAT exports stay under the ignored local output folder. [M2–M4 model integrity evidence](evidence/performance-evaluation/m24/model-integrity.csv)
