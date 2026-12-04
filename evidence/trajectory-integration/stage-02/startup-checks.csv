@@ -1,0 +1,6 @@
+Check,Passed
+Optimized startup default with inactive reference,1
+Published tracking aliases,1
+Playback after restoring dependency path,1
+Initialization removes the last playable plan,1
+Legacy startup override,1

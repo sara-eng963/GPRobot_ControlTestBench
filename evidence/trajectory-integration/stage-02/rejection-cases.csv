@@ -1,0 +1,6 @@
+Fixture,Expected,Observed,OldPlanInvalidated
+Invalid rotation,Stage01:InvalidRotation,"Stage01:InvalidRotation Rotation 2 must be a proper 3-by-3 rotation.",1
+Start position mismatch,Stage01:InitialPoseMismatch,"Stage01:InitialPoseMismatch Recorded initial TCP position and rotation must agree with seed FK.",1
+invalid-unreachable,TrajectoryOptimized:UnreachablePose,"TrajectoryOptimized:UnreachablePose Recorded pose 2 has no validated analytical IK branch. No FK-validated, limit-valid closed-form branch: no closed-form branch found in joint limits",1
+invalid-branch-step,TrajectoryOptimized:IKRejected,"TrajectoryOptimized:IKRejected Analytical IK rejected knot 2 at 0.031748 s. No limit-valid branch within 0.10 rad per joint of the preceding sample.",1
+line-05,TrajectoryOptimized:SampledCollision,"TrajectoryOptimized:SampledCollision Self-collision was found at 62 sampled poses.",1

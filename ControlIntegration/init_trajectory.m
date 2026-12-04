@@ -7,16 +7,21 @@ robot.Gravity = gravity;
 
 Ts = 0.002;
 Kv_servo = [15;20;12;0.8;0.5;0.2];
+addpath(fullfile(integrationDir,'Trajectory','OptimizedPlanner'));
+trajectoryPlanner = stage02TrajectorySettings();
+trajectoryPlannerError = "";
 
 %% Initialize inactive position reference
 
 qStart = initialQ(:);
 
+trajectoryReference = struct();
 trajectoryReference.t = [0;Ts];
 trajectoryReference.q = [qStart qStart];
 trajectoryReference.qd = zeros(6,2);
 trajectoryReference.qdd = zeros(6,2);
 trajectoryReference.edges = [0 Ts];
+trajectoryReference.validationStatus = "INACTIVE";
 
 trajectoryDuration = Ts;
 

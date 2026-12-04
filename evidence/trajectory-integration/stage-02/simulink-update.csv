@@ -1,0 +1,3 @@
+﻿"Model","UpdateStatus","Message"
+"TrajectoryExecution","BLOCKED","Error using verifyStage02ModelUpdate (line 13)"
+"FullSystem_Electrical_Testbench","INCOMPLETE","Host initialization finished. The read-only update did not return. The dedicated MATLAB process was stopped after approximately eight minutes when Windows reported resource error 0x800705AF."

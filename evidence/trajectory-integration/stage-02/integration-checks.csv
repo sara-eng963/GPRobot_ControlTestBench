@@ -1,0 +1,31 @@
+Check,Passed
+"line-02 standalone/adapter agreement",1
+"line-02 new ID and compatibility shape",1
+"line-02 all recorded rotations retained",1
+"line-02 recorded orientation matching",1
+"line-02 float32 knots, interior and hold",1
+"line-02 rewind, repeat and reset",1
+"arc-02 standalone/adapter agreement",1
+"arc-02 new ID and compatibility shape",1
+"arc-02 all recorded rotations retained",1
+"arc-02 recorded orientation matching",1
+"arc-02 C1 circular orientation anchors",1
+"arc-02 float32 knots, interior and hold",1
+"arc-02 rewind, repeat and reset",1
+"circle-02 standalone/adapter agreement",1
+"circle-02 new ID and compatibility shape",1
+"circle-02 all recorded rotations retained",1
+"circle-02 recorded orientation matching",1
+"circle-02 C1 circular orientation anchors",1
+"circle-02 float32 knots, interior and hold",1
+"circle-02 rewind, repeat and reset",1
+"multi-02 standalone/adapter agreement",1
+"multi-02 new ID and compatibility shape",1
+"multi-02 all recorded rotations retained",1
+"multi-02 recorded orientation matching",1
+"multi-02 float32 knots, interior and hold",1
+"Exact off-grid stop and preserved segment/final APIs",1
+"Scalar result dimensions",1
+"multi-02 rewind, repeat and reset",1
+"Success after failed requests replaces the inactive hold",1
+"Legacy dispatch and legacy linear evaluator",1

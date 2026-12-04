@@ -7,6 +7,11 @@ generation, established trajectory algorithms and electrical actuator models.
 
 Developed and tested using MATLAB R2025b.
 
+On the integration branch, optimized trajectory planning uses the pinned shared
+source checkout beside this repository. See the
+[Stage 2 setup and verification instructions](TRAJECTORY_INTEGRATION_STAGE_02.md)
+for the exact revision and the legacy planner switch.
+
 ### Getting Started
 
 From the repository root in MATLAB:

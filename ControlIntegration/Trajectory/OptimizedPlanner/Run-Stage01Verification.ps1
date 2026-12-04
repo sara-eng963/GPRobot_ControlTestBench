@@ -1,7 +1,8 @@
 param(
-    [string]$SourceRoot = (Join-Path $PSScriptRoot '../../../../Simulation-ControlGP-performance'),
+    [string]$SourceRoot = (Join-Path $PSScriptRoot '../../../../Simulation-ControlGP-trajectory-integration'),
     [string]$Matlab = 'C:/Program Files/MATLAB/R2025b/bin/matlab.exe',
-    [string]$GitExecutable
+    [string]$GitExecutable,
+    [ValidateSet(1,2)][int]$Stage = 1
 )
 $ErrorActionPreference = 'Stop'
 $source = (Resolve-Path -LiteralPath $SourceRoot).Path
@@ -21,15 +22,17 @@ $revision = & $GitExecutable --no-optional-locks -c "safe.directory=$source" -C 
 if ($LASTEXITCODE -ne 0 -or $revision -ne $manifest.sourceRevision) { throw 'Source checkout does not match the pinned revision.' }
 $changes = & $GitExecutable --no-optional-locks -c "safe.directory=$source" -C $source status --porcelain --untracked-files=no
 if ($LASTEXITCODE -ne 0 -or $changes) { throw 'The pinned source checkout has tracked modifications.' }
-$results = Join-Path $root 'evidence/trajectory-integration/stage-01'
-$log = Join-Path $root 'outputs/stage01-verification.log'
+$stageLabel = 'stage-{0:D2}' -f $Stage
+$results = Join-Path $root "evidence/trajectory-integration/$stageLabel"
+$log = Join-Path $root "outputs/$stageLabel-verification.log"
+$function = 'runStage{0:D2}Verification' -f $Stage
 New-Item -ItemType Directory -Path (Split-Path -Parent $log) -Force | Out-Null
 # MATLAB gets filesystem paths as data, without interpolating them into code.
 $env:TRAJECTORY_STAGE01_SOURCE_ROOT = $source
 $env:TRAJECTORY_STAGE01_EVIDENCE_DIR = $results
 Push-Location -LiteralPath $root
 try {
-    & $Matlab -wait -logfile $log -batch "addpath(fullfile(pwd,'ControlIntegration','Trajectory','OptimizedPlanner')); runStage01Verification(getenv('TRAJECTORY_STAGE01_SOURCE_ROOT'),getenv('TRAJECTORY_STAGE01_EVIDENCE_DIR'));"
+    & $Matlab -wait -logfile $log -batch "addpath(fullfile(pwd,'ControlIntegration','Trajectory','OptimizedPlanner')); ${function}(getenv('TRAJECTORY_STAGE01_SOURCE_ROOT'),getenv('TRAJECTORY_STAGE01_EVIDENCE_DIR'));"
     if ($LASTEXITCODE -ne 0) { throw "MATLAB compatibility checks failed. See $log" }
 } finally {
     Pop-Location

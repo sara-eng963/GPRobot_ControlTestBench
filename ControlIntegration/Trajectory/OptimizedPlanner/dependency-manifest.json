@@ -1,8 +1,8 @@
 {
   "sourceRepository": "https://github.com/Moallam456/Simulation-ControlGP",
-  "sourceRevision": "638d55aed1c4aa402439ccb33522a2f43865ff72",
-  "targetBaseRevision": "fe4bcb73e1a412f5b231bf930b1f3449eca21557",
-  "strategy": "Read-only external checkout at the exact source revision; no vendored planner or persistent MATLAB path changes.",
+  "sourceRevision": "2e0077249b710d521018683603b1be0587f0169f",
+  "targetBaseRevision": "e363a00b645a3f069280dfb2fefe9536030bc092",
+  "strategy": "Read-only pinned source integration clone. Dependencies are resolved within the planner or verification call and playback uses bound active-interval handles.",
   "pathRoots": [
     "Control/Trajectory/Pipeline",
     "Control/Trajectory",
@@ -10,7 +10,8 @@
     "PerformanceEvaluation",
     "PerformanceEvaluation/candidate_validation",
     "PerformanceEvaluation/feasibility",
-    "Final_Architecture"
+    "Final_Architecture",
+    "Final_Architecture/collision_analysis"
   ],
   "groups": [
     {
@@ -73,6 +74,18 @@
         "Final_Architecture/motor_models/jointVelocityLimits.json"
       ],
       "assetRoots": []
+    },
+    {
+      "role": "Stage 2 taught pose planner and validated active playback",
+      "files": [
+        "PerformanceEvaluation/candidate_validation/planOrientedTaughtPath.m",
+        "PerformanceEvaluation/candidate_validation/prepareTaughtOrientation.m",
+        "PerformanceEvaluation/candidate_validation/evaluateTaughtOrientation.m",
+        "PerformanceEvaluation/candidate_validation/prepareOptimizedPlayback.m",
+        "Final_Architecture/collision_analysis/analyzeCollisions.m"
+      ],
+      "assetRoots": []
     }
-  ]
+  ],
+  "enforceRevision": true
 }
